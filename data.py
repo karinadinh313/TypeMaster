@@ -28,23 +28,31 @@ def chooseWordSet(choice):
 
 
 
-def saveUserStats(username, dataFile):
-    '''Saves into a file'''
-    '''Data format for each line:username password accuracy WPM mostFreqMiss '''
-    infoDict = {}
-    #reading the data file into dictionary
-    for line in inFile:
-        lst = line.split()
-        infoDict[lst[0]] = [lst1[1], lst[2], lst[3], lst[4]]
-    items = infoDict.items()
-    return items
+class Players:
+    '''Represents a player's data'''
+    
+    def ___init___(self, username, level, textNum, wpm, accuracy):
+        self.userName = username
+        self.level = level
+        self.textNum = textNum
+        self.wpm = wpm
+        self.accuracy = accuracy
+        
+    def saveUserStats(username, level, textNum, wpm, accuracy):
+        self.userName = username
+        self.level = level
+        self.textNum = textNum
+        self.wpm = wpm
+        self.accuracy = accuracy
+
+    def verifyUserAccount(username):
+        if username 
+        
+    def displayUserStats():
+        
+   
 
 
-def displayUserStats(dataFile):
-    '''Prints user data to screen'''
-    inFile = open(dataFile)
-    for line in inFile.split():
-        print(File)
         
 #print("chooseWordSet testerEas", chooseWordSet(3))
 print("saveUserStats tester", saveUserStats("player1", "TypeMaster Data.txt" ))
