@@ -12,6 +12,7 @@ while end == 1:
   print("\nYou can choose a difficulty level or go through a quick tutorial!\nEasy [1]/Medium [2]/Hard [3]/Tutorial [4]")
   lvlchoice = int(input("Enter your choice: "))
   lvlchoice.strip()
+  lvlchoice = int(lvlchoice)
   if lvlchoice in "123":
     sampleText = chooseWordSet(lvlchoice)
     print(sampleText)
