@@ -14,16 +14,17 @@ while end == 1:
   lvlchoice = input("Enter your choice: ")
   lvlchoice.strip()
   if lvlchoice in "123":
-    print(chooseWordSet(lvlchoice))
+    sampleText = chooseWordSet(lvlchoice)
+    print(sampleText))
     print("Hit ENTER when finished")
     start = time.perf_counter()
-    userParagraph = input("Begin typing here: ")
+    userText = input("Begin typing here: ")
     end = time.perf_counter()
     userTime = round(end-start)/60
     '''
     need to handle invalid inputs here
     '''
-    wpm = calcWPM(lvlchoice, textNum, userTime)
+    wpm = calcWPM(sampleText, end, start)
     accuracy = calcAccuracy(sampleText, userText)
     print("\nWPM: "+str(wpm))
     print("Accuracy: "+str(accuracy))
@@ -32,7 +33,7 @@ while end == 1:
     '''
     displayUserStats(username, lvlchoice, textNum)
     saveUserStats(username, lvlchoice, textNum, wpm, accuracy)
-    freqmissed = FreqMissedChar(userParagraph)
+    freqmissed = FreqMissedChar(sampleText, userText)
     print("Frequently Missed Character: "+freqmissed)
     print("\nWhat would you like to do next?\nNew Word Set [1]/Practice Frequently Missed Character [2]/Quit [3]")
     newchoice = input("Enter your choice: ")
@@ -41,12 +42,11 @@ while end == 1:
       continue
     elif newchoice == "2":
       #freq missed char
-      print(chooseWordSet(freqmissed))
+      sampleText = generateTargetedPractice(sampleText, userText)
+      print(sampleText)
       print("Hit ENTER when finished")
-      start = time.perf_counter()
-      userParagraph = input("Begin typing here: ")
-      end = time.perf_counter()
-      userTime = round(end-start)/60
+      userText = input("Begin typing here: ")
+      accuracy = calcAccuracy(sampleText, userText)
     '''
     need to handle invalid inputs here
     '''
