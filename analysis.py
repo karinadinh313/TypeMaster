@@ -4,14 +4,14 @@ def findCharsMissed(sampleText, userText):
     j = 0
 
     while i < len(sampleText) and j < len(userText):
-        # Correct text at the same place
+
+        # Correct character
         if sampleText[i] == userText[j]:
             i += 1
             j += 1
 
-        # An extra character
+        # Extra character
         elif (j + 1) < len(userText) and sampleText[i] == userText[j + 1]:
-            mistakes.append(userText[j])
             j += 1
 
         # Missing character
@@ -19,20 +19,19 @@ def findCharsMissed(sampleText, userText):
             mistakes.append(sampleText[i])
             i += 1
 
-        # Incorrect character at the same place
+        # Incorrect character
         else:
-            mistakes.append(userText[j])
+            mistakes.append(sampleText[i])
             i += 1
             j += 1
 
-    # Missing character at the end
+    # Missing characters at the end
     while i < len(sampleText):
         mistakes.append(sampleText[i])
         i += 1
 
-    # Extra character at the end
+    # Extra characters at the end
     while j < len(userText):
-        mistakes.append(userText[j])
         j += 1
 
     return mistakes
