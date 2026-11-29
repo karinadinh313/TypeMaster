@@ -31,20 +31,16 @@ def chooseWordSet(choice):
 def saveUserStats(username, dataFile):
     '''Saves into a file'''
     '''Data format for each line:username password accuracy WPM mostFreqMiss '''
-    inFile = open(dataFile)
-    #outFile = open('dataFilePlaceholder', 'w')
     infoDict = {}
     #reading the data file into dictionary
     for line in inFile:
         lst = line.split()
         infoDict[lst[0]] = [lst1[1], lst[2], lst[3], lst[4]]
     items = infoDict.items()
-    inFile.close()
-    #outFile.close()
     return items
 
 
-#def displayUserStats(dataFile):
+def displayUserStats(dataFile):
     '''Prints user data to screen'''
     inFile = open(dataFile)
     for line in inFile.split():
