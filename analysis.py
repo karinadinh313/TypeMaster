@@ -112,3 +112,14 @@ def generateTargetedPractice(sampleText, userText):
         return practiceSentences[char]
     else: 
         return f"We currently don't have practice for character {char}."
+
+def calcWPM(userText, end, start):
+    userTime = round(end-start)/60
+    if userTime <= 0:
+        return 0
+
+    wordCount = len(userText.split())
+
+    wpm = wordCount / userTime
+
+    return round(wpm, 2)
