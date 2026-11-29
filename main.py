@@ -12,8 +12,8 @@ while end == 1:
   print("\nYou can choose a difficulty level or go through a quick tutorial!\nEasy [1]/Medium [2]/Hard [3]/Tutorial [4]")
   lvlchoice = int(input("Enter your choice: "))
   lvlchoice.strip()
-  lvlchoice = int(lvlchoice)
   if lvlchoice in "123":
+    lvlchoice = int(lvlchoice)
     sampleText = chooseWordSet(lvlchoice)
     print(sampleText)
     print("Hit ENTER when finished")
@@ -24,15 +24,13 @@ while end == 1:
     '''
     need to handle invalid inputs here
     '''
+    mistakes = findCharsMissed(sampleText, userText)
     wpm = calcWPM(sampleText, end, start)
     accuracy = calcAccuracy(sampleText, userText)
     print("\nWPM: "+str(wpm))
     print("Accuracy: "+str(accuracy))
-    '''
-    calc improvement functions
-    '''
-    displayUserStats(dataFile)
-    saveUserStats(username, dataFile)
+    if accuracy <100:
+      print(f"Mistake(s) you made: {mistakes}")
     freqmissed = FreqMissedChar(sampleText, userText)
     print("Frequently Missed Character: "+freqmissed)
     print("\nWhat would you like to do next?\nNew Word Set [1]/Practice Frequently Missed Character [2]/Quit [3]")
