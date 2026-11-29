@@ -24,7 +24,7 @@ while end == 1:
     need to handle invalid inputs here
     '''
     wpm = calcWPM(lvlchoice, textNum, userTime)
-    accuracy = calcAccuracy(lvlchoice, textNum, calcCharsMissed(lvlchoice, textNum, userParagraph))
+    accuracy = calcAccuracy(sampleText, userText)
     print("\nWPM: "+str(wpm))
     print("Accuracy: "+str(accuracy))
     '''
