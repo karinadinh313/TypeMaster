@@ -2,38 +2,30 @@ def findCharsMissed(sampleText, userText):
     mistakes = []
     i = 0
     j = 0
-
     while i < len(sampleText) and j < len(userText):
-
         # Correct character
         if sampleText[i] == userText[j]:
             i += 1
             j += 1
-
         # Extra character
         elif (j + 1) < len(userText) and sampleText[i] == userText[j + 1]:
             j += 1
-
         # Missing character
         elif (i + 1) < len(sampleText) and sampleText[i + 1] == userText[j]:
             mistakes.append(sampleText[i])
             i += 1
-
         # Incorrect character
         else:
             mistakes.append(sampleText[i])
             i += 1
             j += 1
-
     # Missing characters at the end
     while i < len(sampleText):
         mistakes.append(sampleText[i])
         i += 1
-
     # Extra characters at the end
     while j < len(userText):
         j += 1
-
     return mistakes
 
 
@@ -41,42 +33,32 @@ def calCharacterMissed(sampleText, userText):
     mistakes = findCharsMissed(sampleText, userText)
     return len(mistakes)
 
-
 def calcAccuracy(sampleText, userText):
     totalChars = len(sampleText)
     missedChars = calCharacterMissed(sampleText, userText)
-
     if totalChars == 0:
         return 0
-
     accuracy = (totalChars - missedChars) / totalChars * 100
     return accuracy
 
 
 def FreqMissedChar(sampleText, userText):
     mistakes = findCharsMissed(sampleText, userText)
-
     if len(mistakes) == 0:
         return None
-
     max_freq = 0
-
     for i in range(len(mistakes)):
         frequency = mistakes.count(mistakes[i])
-
         if frequency > max_freq:
             max_freq = frequency
             char = mistakes[i]
-
     return char
 
 def generateTargetedPractice(sampleText, userText):
     result = FreqMissedChar(sampleText, userText)
-
     if result == None:
         return "Great job! No mistakes found!"
     char = result
-
     practiceSentences = {
     "a": "A cat ate a banana.",
     "b": "Bob bought a blue bag.",
@@ -105,9 +87,7 @@ def generateTargetedPractice(sampleText, userText):
     "y": "Young Lily plays every day.",
     "z": "Zoe sees zebras at zoos."
     }
-
     char = char.lower()
-
     if char in practiceSentences:
         return practiceSentences[char]
     else: 
@@ -117,9 +97,6 @@ def calcWPM(userText, end, start):
     userTime = round(end-start)/60
     if userTime <= 0:
         return 0
-
     wordCount = len(userText.split())
-
     wpm = wordCount / userTime
-
     return round(wpm, 2)
