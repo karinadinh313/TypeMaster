@@ -5,5 +5,5 @@ After each words set, the program will calculate the user's words per minute (WP
 # Stretch
 Using the time module to calculate WPM
 # How to Use
-Download the repository and run the main Python file (main.py) in your terminal
-If you are new to touch-typing, start with the finger-placement guide. Otherwise, pick from Easy, Medium, or Hard to receive a randomly selected word set. Complete the prompt to view your percent accuracy and WPM along with your most frequently missed characters. Choose to drill your missed characters, try a new set, or switch difficulty levels.
+Download the repository and run the main Python file (main.py) in your terminal.
+If you are new to touch-typing, start with the tutortial. Otherwise, pick from Easy, Medium, or Hard to receive a randomly selected word set. Complete the prompt to view your percent accuracy and WPM along with your most frequently missed characters. Choose to practice missed characters, try a new set, or switch difficulty levels.
