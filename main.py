@@ -4,7 +4,6 @@ Welcome interface
 import  string, time
 print("Welcome to TypeMaster!\nYou will need your username to create or access your account.")
 username = input("Enter your username (case-sensitive): ")
-verifyUserAccount(username)
 end = 1
 while end == 1:
   '''
