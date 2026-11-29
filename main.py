@@ -31,8 +31,8 @@ while end == 1:
     '''
     calc improvement functions
     '''
-    displayUserStats(username, lvlchoice, textNum)
-    saveUserStats(username, lvlchoice, textNum, wpm, accuracy)
+    displayUserStats(dataFile)
+    saveUserStats(username, dataFile)
     freqmissed = FreqMissedChar(sampleText, userText)
     print("Frequently Missed Character: "+freqmissed)
     print("\nWhat would you like to do next?\nNew Word Set [1]/Practice Frequently Missed Character [2]/Quit [3]")
