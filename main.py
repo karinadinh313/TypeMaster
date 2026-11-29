@@ -47,6 +47,7 @@ while end == 1:
       print("Hit ENTER when finished")
       userText = input("Begin typing here: ")
       accuracy = calcAccuracy(sampleText, userText)
+      print("Accuracy:", accuracy)
     '''
     need to handle invalid inputs here
     '''
