@@ -14,7 +14,7 @@ while end == 1:
   lvlchoice.strip()
   if lvlchoice in "123":
     sampleText = chooseWordSet(lvlchoice)
-    print(sampleText))
+    print(sampleText)
     print("Hit ENTER when finished")
     start = time.perf_counter()
     userText = input("Begin typing here: ")
