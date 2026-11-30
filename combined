@@ -9,6 +9,7 @@ def findCharsMissed(sampleText, userText):
             j += 1
         # Extra character
         elif (j + 1) < len(userText) and sampleText[i] == userText[j + 1]:
+            mistakes.append(userText[j])
             j += 1
         # Missing character
         elif (i + 1) < len(sampleText) and sampleText[i + 1] == userText[j]:
@@ -25,6 +26,7 @@ def findCharsMissed(sampleText, userText):
         i += 1
     # Extra characters at the end
     while j < len(userText):
+        mistakes.append(userText[j])
         j += 1
     return mistakes
 
@@ -44,10 +46,11 @@ def calcAccuracy(sampleText, userText):
 
 def FreqMissedChar(sampleText, userText):
     mistakes = findCharsMissed(sampleText, userText)
-    if len(mistakes) == 0:
-        return None
     max_freq = 0
+    char = ''
     for i in range(len(mistakes)):
+        if not mistakes[i].isalpha():
+            continue
         frequency = mistakes.count(mistakes[i])
         if frequency > max_freq:
             max_freq = frequency
@@ -56,7 +59,7 @@ def FreqMissedChar(sampleText, userText):
 
 def generateTargetedPractice(sampleText, userText):
     result = FreqMissedChar(sampleText, userText)
-    if result == None:
+    if result == '':
         return "Great job! No mistakes found!"
     char = result
     practiceSentences = {
@@ -91,7 +94,7 @@ def generateTargetedPractice(sampleText, userText):
     if char in practiceSentences:
         return practiceSentences[char]
     else: 
-        return f"We currently don't have practice for character {char}."
+        return f"We currently don't have practice for character \"{char}\", press ENTER to continue."
 
 def calcWPM(userText, end, start):
     userTime = round(end-start)/60
@@ -101,7 +104,7 @@ def calcWPM(userText, end, start):
     wpm = wordCount / userTime
     return round(wpm, 2)
 
-  import random
+import random
 """def verifyUserAccount(usernname)"""
 
 def chooseWordSet(choice):
@@ -134,16 +137,15 @@ Welcome interface
 '''
 import  string, time
 print("Welcome to TypeMaster!\nYou will need your username to create or access your account.")
-username = input("Enter your username (case-sensitive): ")
-end = 1
-while end == 1:
+status = 1
+while status == 1:
   '''
   main dashboard
   '''
   print("\nYou can choose a difficulty level or go through a quick tutorial!\nEasy [1]/Medium [2]/Hard [3]/Tutorial [4]")
-  lvlchoice = int(input("Enter your choice: "))
-  lvlchoice.strip()
-  if lvlchoice in "123":
+  lvlchoice = input("Enter your choice: ")
+  lvlchoice = lvlchoice.strip()
+  if lvlchoice in ['1','2','3']:
     lvlchoice = int(lvlchoice)
     sampleText = chooseWordSet(lvlchoice)
     print(sampleText)
@@ -155,18 +157,28 @@ while end == 1:
     '''
     need to handle invalid inputs here
     '''
+    sample_len = len(sampleText)
+    user_len = len(userText)
+    if user_len < 0.8*sample_len:
+        print("Too short! Please try again.")
+        continue
+    elif user_len >1.2*sample_len:
+        print("Too long! Please try again.")
+        continue
     mistakes = findCharsMissed(sampleText, userText)
-    wpm = calcWPM(sampleText, end, start)
+    wpm = calcWPM(userText, end, start)
     accuracy = calcAccuracy(sampleText, userText)
     print("\nWPM: "+str(wpm))
-    print("Accuracy: "+str(accuracy))
+    print(f"Accuracy: {accuracy:.2f}")
     if accuracy <100:
       print(f"Mistake(s) you made: {mistakes}")
     freqmissed = FreqMissedChar(sampleText, userText)
-    print("Frequently Missed Character: "+freqmissed)
+    if freqmissed =='':
+        print("Congratulations! You don't have any mistakes.")
+    else:
+        print("Frequently Missed Character: ", freqmissed)
     print("\nWhat would you like to do next?\nNew Word Set [1]/Practice Frequently Missed Character [2]/Quit [3]")
-    newchoice = input("Enter your choice: ")
-    newchoice.strip()
+    newchoice = input("Enter your choice: ").strip()
     if newchoice == "1":
       continue
     elif newchoice == "2":
@@ -176,36 +188,29 @@ while end == 1:
       print("Hit ENTER when finished")
       userText = input("Begin typing here: ")
       accuracy = calcAccuracy(sampleText, userText)
-      print("Accuracy:", accuracy)
-    '''
-    need to handle invalid inputs here
-    '''
-     '''
-     are we gonna caculate wpm and accuracy here too?
-     '''
+      print(f"Accuracy: {accuracy:.2f}.")
       print("\nWhat would you like to do next?\nNew Word Set [1]/Quit [2]")
-      newchoice = input("Enter your choice: ")
-      newchoice.strip()
+      newchoice = input("Enter your choice: ").strip
       if newchoice == "1":
         continue
       elif newchoice == "2":
-        end = 0
+        status = 0
       else:
         print("Invalid input.")
         endchoice = input("Press [1] to continue and [0] to quit: ")
         if endchoice == "1":
           continue
         else:
-          end = 0
+          status = 0
     elif newchoice == "3":
-      end = 0
+      status = 0
     else:
       print("Invalid input.")
       endchoice = input("Press [1] to continue and [0] to quit: ")
       if endchoice == "1":
         continue
       else:
-        end = 0
+        status = 0
   elif lvlchoice == "4":
     print("\nHere is a quick tutorial!")
     print("        HOME ROW FINGER PLACEMENT GUIDE")
@@ -221,5 +226,5 @@ while end == 1:
     if endchoice == "1":
       continue
     else:
-      end = 0
+      status = 0
 
