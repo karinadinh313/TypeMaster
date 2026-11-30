@@ -130,7 +130,6 @@ def getWPMComment(wpm):
         return "Blazing fast! You are typing at a professional level."
 
 import random
-"""def verifyUserAccount(usernname)"""
 
 def chooseWordSet(choice):
     '''Contains words sets for user, return '''
@@ -149,11 +148,14 @@ def chooseWordSet(choice):
     "The museum's newest exhibit features ancient tools, jewelry, and pottery. Our guide (a cheerful woman named Rosa) answered every question we asked!",
     "Don't forget to bring your notebook, pencils, and calculator tomorrow! The test covers chapters four through seven (including the review section)."]}
     if choice == 1:
-        sent = wordSets["Easy"][choice]
+        number = random.randrange(len(wordSets["Easy"]))
+        sent = wordSets["Easy"][number]
     elif choice == 2:
-        sent = wordSets["Medium"][choice]
+        number = random.randrange(len(wordSets["Medium"]))
+        sent = wordSets["Medium"][number]
     elif choice == 3:
-        sent = wordSets["Hard"][choice]
+        number = random.randrange(len(wordSets["Hard"]))
+        sent = wordSets["Hard"][number]
     return sent
    
 '''
