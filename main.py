@@ -32,7 +32,7 @@ while end == 1:
       if accuracy <100:
         print(f"Mistake(s) you made: {mistakes}")
       freqmissed = FreqMissedChar(sampleText, userText)
-      print("Frequently Missed Character: "+freqmissed)
+      print("Frequently Missed Character:", freqmissed)
     print("\nWhat would you like to do next?\nNew Word Set [1]/Practice Frequently Missed Character [2]/Quit [3]")
     newchoice = input("Enter your choice: ")
     newchoice.strip()
@@ -42,25 +42,41 @@ while end == 1:
       #freq missed char
       sampleText = generateTargetedPractice(sampleText, userText)
       print(sampleText)
-      print("Hit ENTER when finished")
-      userText = input("Begin typing here: ")
-      accuracy = calcAccuracy(sampleText, userText)
-      print("Accuracy:", accuracy)
-      #new choice
-      print("\nWhat would you like to do next?\nNew Word Set [1]/Quit [2]")
-      newchoice = input("Enter your choice: ")
-      newchoice.strip()
-      if newchoice == "1":
-        continue
-      elif newchoice == "2":
-        end = 0
-      else:
-        print("Invalid input.")
-        endchoice = input("Press [1] to continue and [0] to quit: ")
-        if endchoice == "1":
+      if sampleText == "Great job! No mistakes found!":
+        print("\nWhat would you like to do next?\nNew Word Set [1]/Quit [2]")
+        newchoice = input("Enter your choice: ")
+        newchoice.strip()
+        if newchoice == "1":
           continue
-        else:
+        elif newchoice == "2":
           end = 0
+        else:
+          print("Invalid input.")
+          endchoice = input("Press [1] to continue and [0] to quit: ")
+          if endchoice == "1":
+            continue
+          else:
+            end = 0
+      else:
+        print("Hit ENTER when finished")
+        userText = input("Begin typing here: ")
+        accuracy = calcAccuracy(sampleText, userText)
+        print("Accuracy:", accuracy)
+        #new choice
+        print("\nWhat would you like to do next?\nNew Word Set [1]/Quit [2]")
+        newchoice = input("Enter your choice: ")
+        newchoice.strip()
+        if newchoice == "1":
+          continue
+        elif newchoice == "2":
+          end = 0
+        else:
+          print("Invalid input.")
+          endchoice = input("Press [1] to continue and [0] to quit: ")
+          if endchoice == "1":
+            continue
+          else:
+            end = 0
     elif newchoice == "3":
       end = 0
     else:
