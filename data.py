@@ -1,5 +1,5 @@
 import random
-"""def verifyUserAccount(usernname)"""
+
 
 def chooseWordSet(choice):
     '''Contains words sets for user, return '''
@@ -14,9 +14,9 @@ def chooseWordSet(choice):
     
     'Hard':["Have you ever seen a shooting star? Last night, my sister and I (wrapped in warm blankets) waited outside for hours. Suddenly, she pointed at the sky and shouted, wow, there it is!",
     "Our team's final game was intense; the score was tied until the last minute! Coach yelled from the sideline (as usual) and told us to stay focused.",
-    "Why does my phone always die at the worst possible moment? I'd charged it all night (or so I thought) before the trip. Luckily, my friend brought a spare charger - what a lifesaver!",
-    "The museum's newest exhibit features ancient tools, jewelry, and pottery. Our guide (a cheerful woman named Rosa) answered every question we asked! Isn't it amazing how much history survives?",
-    "Don't forget to bring your notebook, pencils, and calculator tomorrow! The test covers chapters four through seven (including the review section). Are you ready, or do you need extra time to study?"]}
+    "Why does my phone always die at the worst possible moment? I'd charged it all night (or so I thought) before the trip. ",
+    "The museum's newest exhibit features ancient tools, jewelry, and pottery. Our guide (a cheerful woman named Rosa) answered every question we asked!",
+    "Don't forget to bring your notebook, pencils, and calculator tomorrow! The test covers chapters four through seven (including the review section)."]}
     sent = ''
     number = random.randrange(5)
     if choice == 1:
