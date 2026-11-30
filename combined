@@ -56,8 +56,8 @@ def FreqMissedChar(sampleText, userText):
         frequency = mistakes.count(mistakes[i])
         if frequency > max_freq:
             max_freq = frequency
-            char = [mistake[i]]
-        elif frequency == max_freq and mistake[i] not in char:
+            char = [mistakes[i]]
+        elif frequency == max_freq and mistakes[i] not in char:
             char.append(mistakes[i])
     return char
 
