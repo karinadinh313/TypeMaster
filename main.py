@@ -21,18 +21,18 @@ while end == 1:
     userText = input("Begin typing here: ")
     end = time.perf_counter()
     userTime = round(end-start)/60
-    '''
-    need to handle invalid inputs here
-    '''
-    mistakes = findCharsMissed(sampleText, userText)
-    wpm = calcWPM(sampleText, end, start)
-    accuracy = calcAccuracy(sampleText, userText)
-    print("\nWPM: "+str(wpm))
-    print("Accuracy: "+str(accuracy))
-    if accuracy <100:
-      print(f"Mistake(s) you made: {mistakes}")
-    freqmissed = FreqMissedChar(sampleText, userText)
-    print("Frequently Missed Character: "+freqmissed)
+    if len(userText)< (0.5*len(sampleText)):
+      print("Invalid input, too little text")
+    else:
+      mistakes = findCharsMissed(sampleText, userText)
+      wpm = calcWPM(sampleText, end, start)
+      accuracy = calcAccuracy(sampleText, userText)
+      print("\nWPM: "+str(wpm))
+      print("Accuracy: "+str(accuracy))
+      if accuracy <100:
+        print(f"Mistake(s) you made: {mistakes}")
+      freqmissed = FreqMissedChar(sampleText, userText)
+      print("Frequently Missed Character: "+freqmissed)
     print("\nWhat would you like to do next?\nNew Word Set [1]/Practice Frequently Missed Character [2]/Quit [3]")
     newchoice = input("Enter your choice: ")
     newchoice.strip()
@@ -46,12 +46,7 @@ while end == 1:
       userText = input("Begin typing here: ")
       accuracy = calcAccuracy(sampleText, userText)
       print("Accuracy:", accuracy)
-    '''
-    need to handle invalid inputs here
-    '''
-     '''
-     are we gonna caculate wpm and accuracy here too?
-     '''
+      #new choice
       print("\nWhat would you like to do next?\nNew Word Set [1]/Quit [2]")
       newchoice = input("Enter your choice: ")
       newchoice.strip()
