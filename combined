@@ -133,11 +133,11 @@ def chooseWordSet(choice):
     "The museum's newest exhibit features ancient tools, jewelry, and pottery. Our guide (a cheerful woman named Rosa) answered every question we asked!",
     "Don't forget to bring your notebook, pencils, and calculator tomorrow! The test covers chapters four through seven (including the review section)."]}
     if choice == 1:
-        sent = wordSets["Easy"][number]
+        sent = wordSets["Easy"][choice]
     elif choice == 2:
-        sent = wordSets["Medium"][number]
+        sent = wordSets["Medium"][choice]
     elif choice == 3:
-        sent = wordSets["Hard"][number]
+        sent = wordSets["Hard"][choice]
     return sent
    
 '''
