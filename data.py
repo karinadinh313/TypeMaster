@@ -25,31 +25,6 @@ def chooseWordSet(choice):
     elif choice == 3:
         sent = wordSets["Hard"][number]
     return sent
-
-
-
-class Players:
-    '''Represents a player's data'''
-    
-    def ___init___(self, username, level, textNum, wpm, accuracy):
-        self.userName = username
-        self.level = level
-        self.textNum = textNum
-        self.wpm = wpm
-        self.accuracy = accuracy
-        
-    def saveUserStats(username, level, textNum, wpm, accuracy):
-        self.userName = username
-        self.level = level
-        self.textNum = textNum
-        self.wpm = wpm
-        self.accuracy = accuracy
-
-    def verifyUserAccount(username):
-        if username 
-        
-    def displayUserStats():
-        
    
 
 
