@@ -59,9 +59,6 @@ def FreqMissedChar(sampleText, userText):
 
 def generateTargetedPractice(sampleText, userText):
     result = FreqMissedChar(sampleText, userText)
-    if result == '':
-        return "Great job! No mistakes found!"
-    char = result
     practiceSentences = {
     "a": "A cat ate a banana.",
     "b": "Bob bought a blue bag.",
@@ -90,11 +87,23 @@ def generateTargetedPractice(sampleText, userText):
     "y": "Young Lily plays every day.",
     "z": "Zoe sees zebras at zoos."
     }
-    char = char.lower()
-    if char in practiceSentences:
-        return practiceSentences[char]
-    else: 
-        return f"We currently don't have practice for character \"{char}\", press ENTER to continue."
+    if result == []:
+        return "Great job! No mistakes found!"
+    if len(result) == 1:
+        char = result[0]
+        char = char.lower()
+        if char in practiceSentences:
+            return practiceSentences[char]
+        else: 
+            return f"We currently don't have practice for character \"{char}\", press ENTER to continue."
+    if len(result)>1:
+        print(f"Your most frequently missed letters are {result}.")
+        print("Which character do you want to practice?")
+        char = input().lower().strip()
+        if char in result and char in practiceSentences:
+            return practiceSentences[char]
+        else:
+           return "Sorry, we don't offer practice for this letter. Press ENTER to continue."
 
 def calcWPM(userText, end, start):
     userTime = round(end-start)/60
@@ -189,7 +198,7 @@ while status == 1:
       accuracy = calcAccuracy(sampleText, userText)
       print(f"Accuracy: {accuracy:.2f}.")
       print("\nWhat would you like to do next?\nNew Word Set [1]/Quit [2]")
-      newchoice = input("Enter your choice: ").strip
+      newchoice = input("Enter your choice: ").strip()
       if newchoice == "1":
         continue
       elif newchoice == "2":
