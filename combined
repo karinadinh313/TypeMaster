@@ -47,14 +47,18 @@ def calcAccuracy(sampleText, userText):
 def FreqMissedChar(sampleText, userText):
     mistakes = findCharsMissed(sampleText, userText)
     max_freq = 0
-    char = ''
+    char = []
     for i in range(len(mistakes)):
+        mistakes[i] = mistakes[i].lower()
+        #Test if the mistakes are letters
         if not mistakes[i].isalpha():
             continue
         frequency = mistakes.count(mistakes[i])
         if frequency > max_freq:
             max_freq = frequency
-            char = mistakes[i]
+            char = [mistake[i]]
+        elif frequency == max_freq and mistake[i] not in char:
+            char.append(mistakes[i])
     return char
 
 def generateTargetedPractice(sampleText, userText):
@@ -118,8 +122,8 @@ import random
 
 def chooseWordSet(choice):
     '''Contains words sets for user, return '''
-    wordSets = {"Easy":["the cat sat on the mat it was a warm and sunny day the cat took a long nap", "i like to read books at home my favorite book is about a dog.",
-    "we went to the park after school the kids played on the swings.", "the sun is bright in the sky and birds sing in the tall trees.", "my mom made a cake for dinner it was soft and sweet."],
+    wordSets = {"Easy":["The cat sat on the mat.", "It was a warm and sunny day.",  "The cat took a long nap.", "I like to read books at home. "My favorite book is about a dog.",
+    "we went to the park after school the kids played on the swings.", "The sun is bright in the sky and birds sing in the tall trees.", "My mom made a cake for dinner it was soft and sweet."],
                 
     'Medium':["Every morning my brother walks our dog around the neighborhood. They usually stop at the bakery near the corner.",
     "Our class planted a garden behind the school this spring. We grew tomatoes, carrots, and bright yellow flowers.",
