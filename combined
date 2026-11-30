@@ -115,7 +115,19 @@ def calcWPM(userText, end, start):
         return 0
     wordCount = len(userText.split())
     wpm = wordCount / userTime
-    return round(wpm, 2)
+    return wpm
+
+def getWPMComment(wpm):
+    if wpm < 30:
+        return "Keep practicing! Focus on accuracy first, and your speed will naturally improve."
+    elif wpm < 45:
+        return "Good job! You are typing right around the average human speed (40 WPM)."
+    elif wpm < 65:
+        return "Great work! You are faster than the average typist."
+    elif wpm < 85:
+        return "Impressive! Your typing speed is well above average."
+    else:
+        return "Blazing fast! You are typing at a professional level."
 
 import random
 """def verifyUserAccount(usernname)"""
@@ -181,6 +193,7 @@ while status == 1:
     wpm = calcWPM(userText, end, start)
     accuracy = calcAccuracy(sampleText, userText)
     print("\nWPM: "+str(wpm))
+    print(getWPMComment(wpm))
     print(f"Accuracy: {accuracy:.2f}")
     if accuracy <100:
       print(f"Mistake(s) you made: {mistakes}")
