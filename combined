@@ -122,7 +122,7 @@ import random
 
 def chooseWordSet(choice):
     '''Contains words sets for user, return '''
-    wordSets = {"Easy":["The cat sat on the mat.", "It was a warm and sunny day.",  "The cat took a long nap.", "I like to read books at home. "My favorite book is about a dog.",
+    wordSets = {"Easy":["The cat sat on the mat.", "It was a warm and sunny day.",  "The cat took a long nap.", "I like to read books at home.", "My favorite book is about a dog.",
     "we went to the park after school the kids played on the swings.", "The sun is bright in the sky and birds sing in the tall trees.", "My mom made a cake for dinner it was soft and sweet."],
                 
     'Medium':["Every morning my brother walks our dog around the neighborhood. They usually stop at the bakery near the corner.",
