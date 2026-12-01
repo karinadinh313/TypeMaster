@@ -91,8 +91,10 @@ def generateTargetedPractice(sampleText, userText):
     "y": "Young Lily plays every day.",
     "z": "Zoe sees zebras at zoos."
     }
+    #There is no mistake
     if result == []:
         return "Great job! No mistakes found!"
+    #There is one most frequently missed letter
     if len(result) == 1:
         char = result[0]
         char = char.lower()
@@ -100,6 +102,7 @@ def generateTargetedPractice(sampleText, userText):
             return practiceSentences[char]
         else: 
             return f"We currently don't have practice for character \"{char}\", press ENTER to continue."
+    #There is more than 1 frequently missed letter.
     if len(result)>1:
         print(f"Your most frequently missed letters are {result}.")
         print("Which character do you want to practice?")
@@ -127,7 +130,7 @@ def getWPMComment(wpm):
     elif wpm < 85:
         return "Impressive! Your typing speed is well above average."
     else:
-        return "Blazing fast! You are typing at a professional level."
+        return "Unbelievable! You are typing at a professional level."
 
 import random
 
