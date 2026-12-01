@@ -5,5 +5,5 @@ After the user selects a difficulty level, the program randomly selects a sample
 # Stretch
 Using the time module to calculate WPM
 # How to Use
-Download the repository and run the main program (combined) in your terminal.
+Download the repository and run the program (combined) in your terminal.
 If you are new to touch-typing, start with the tutortial. Otherwise, pick from Easy, Medium, or Hard to receive a randomly selected word set. Complete the prompt to view your percent accuracy and WPM along with your most frequently missed characters. Choose to practice missed characters, try a new set, or switch difficulty levels.
